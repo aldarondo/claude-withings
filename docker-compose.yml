@@ -2,7 +2,7 @@ services:
   claude-withings:
     image: ghcr.io/aldarondo/claude-withings:latest
     container_name: claude-withings
-    restart: unless-stopped
+    restart: always
     volumes:
       - ./.env:/app/.env:ro
       - ./tokens.json:/app/tokens.json
@@ -29,7 +29,7 @@ services:
   cloudflared:
     image: cloudflare/cloudflared:latest
     container_name: claude-withings-tunnel
-    restart: unless-stopped
+    restart: always
     command: tunnel --no-autoupdate --protocol http2 run
     environment:
       TUNNEL_TOKEN: ${WEBHOOK_TUNNEL_TOKEN:-}
